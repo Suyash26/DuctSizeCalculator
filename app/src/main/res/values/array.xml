@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+    <string-array name="length">
+        <item>mm</item>
+        <item>cm</item>
+        <item>m</item>
+        <item>inch</item>
+        <item>ft</item>
+        <item>yard</item>
+        <item>km</item>
+        <item>mile</item>
+
+    </string-array>
+
+    <string-array name="area">
+
+        <item>mm²</item>
+        <item>cm²</item>
+        <item>m²</item>
+        <item>inch²</item>
+        <item>ft²</item>
+        <item>yard²</item>
+        <item>km²</item>
+        <item>mile²</item>
+
+    </string-array>
+
+    <string-array name="volume">
+        <item>mm³</item>
+        <item>cm³</item>
+        <item>m³</item>
+        <item>inch³</item>
+        <item>ft³</item>
+        <item>yard³</item>
+        <item>km³</item>
+        <item>mile³</item>
+    </string-array>
+
+    <string-array name="flow">
+        <item>m³/s</item>
+        <item>m³/hr</item>
+        <item>l/s</item>
+        <item>l/min</item>
+        <item>cfm</item>
+        <item>US gpm</item>
+    </string-array>
+
+    <string-array name="speed">
+        <item>m/s</item>
+        <item>m/min</item>
+        <item>km/hr</item>
+        <item>ft/min</item>
+        <item>ft/s</item>
+        <item>mph</item>
+    </string-array>
+
+    <string-array name="friction">
+        <item>Pa/m</item>
+        <item>inch H₂O/ 100ft</item>
+        <item>mm H₂O / 100m</item>
+    </string-array>
+
+    <string-array name="pressure">
+        <item>Pa</item>
+        <item>bar</item>
+        <item>mm H₂O</item>
+        <item>inch H₂O</item>
+        <item>kg/cm²</item>
+        <item>psi</item>
+    </string-array>
+
+    <string-array name="temp">
+        <item>Celcius</item>
+        <item>Fahrenheit</item>
+        <item>Kelvin</item>
+
+    </string-array>
+
+    <string-array name="weight">
+        <item>kgf</item>
+        <item>N</item>
+        <item>lbf</item>
+
+    </string-array>
+
+
+</resources>

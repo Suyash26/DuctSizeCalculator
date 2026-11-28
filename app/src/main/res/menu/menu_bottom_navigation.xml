@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_duct_calculator"
+        android:icon="@drawable/ic_calculation"
+        android:title="@string/bottom_nav_calculation" />
+
+    <item
+        android:id="@+id/nav_varsity"
+        android:icon="@drawable/ic_varsity"
+        android:title="@string/bottom_nav_varsity" />
+</menu>

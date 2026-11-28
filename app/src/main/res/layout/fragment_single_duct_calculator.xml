@@ -1,0 +1,854 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ductcalculator.viewpager.FragmentSingleDuctCalculator">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="32dp"
+            android:orientation="vertical">
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/buttonGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <Button
+                    android:id="@+id/button_british_unit"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="Imperial Units" />
+
+                <Button
+                    android:id="@+id/button_si_unit"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="SI Units" />
+
+
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <RadioGroup
+                android:id="@+id/btRadioSecondparameter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginStart="32dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="32dp"
+                android:layout_marginBottom="16dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/rb_friction_method"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_weight="1"
+                    android:checked="true"
+                    android:gravity="center"
+                    android:text="Equal Friction Method"
+                    android:textAlignment="center" />
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/rb_velocity_method"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Velocity Method"
+                    android:textAlignment="center" />
+
+
+            </RadioGroup>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/first_para"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:layout_marginBottom="8dp"
+                app:boxCornerRadiusBottomEnd="5dp"
+                app:errorEnabled="true">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:hint="Flow rate in CFM"
+                    android:inputType="numberDecimal"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/second_parameter"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginRight="16dp"
+                android:layout_marginBottom="8dp"
+                app:boxCornerRadiusBottomEnd="5dp"
+                app:errorEnabled="true">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:hint="Friction Head (inch wg / 100 ft pipe)"
+                    android:inputType="numberDecimal"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/bt_go"
+                style="@style/Widget.MaterialComponents.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:text="GO"
+                android:textAppearance="?attr/textAppearanceButton" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/result_cardview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginLeft="16dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginRight="16dp"
+                        android:layout_marginBottom="16dp"
+                        android:background="@color/colorPrimary" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:layout_marginBottom="16dp"
+                        android:elevation="8dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:layout_marginBottom="16dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="start"
+                                android:gravity="center"
+                                android:paddingStart="16dp"
+                                android:paddingBottom="4dp"
+                                android:text="Round Duct"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                                android:textColor="@color/colorAccent" />
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <LinearLayout
+                                    android:id="@+id/ll_round_duct_label"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentStart="true"
+                                    android:layout_centerVertical="true"
+                                    android:gravity="start"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/round_duct"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginBottom="8dp"
+                                        android:gravity="start"
+                                        android:paddingLeft="30dp"
+                                        android:text="Diameter"
+                                        android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+
+                                    <TextView
+                                        android:id="@+id/round_duct_friction"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="start"
+                                        android:paddingLeft="30dp"
+                                        android:text="Velocity"
+                                        android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                                        android:textColor="@android:color/holo_red_light" />
+
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/ll_round_duct_value"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerInParent="true"
+                                    android:layout_toStartOf="@+id/ll_round_duct_dimen"
+                                    android:layout_toEndOf="@+id/ll_round_duct_label"
+                                    android:gravity="center"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/round_duct_size"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginBottom="8dp"
+                                        android:gravity="center"
+                                        android:text=""
+                                        android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+
+                                    <TextView
+                                        android:id="@+id/round_duct_friction_value"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_centerInParent="true"
+                                        android:gravity="center"
+                                        android:text=""
+                                        android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                                        android:textColor="@android:color/holo_red_light" />
+
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/ll_round_duct_dimen"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentEnd="true"
+                                    android:layout_centerVertical="true"
+                                    android:gravity="center"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/round_duct_unit_label"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+
+                                        android:layout_marginBottom="8dp"
+                                        android:gravity="center"
+                                        android:paddingRight="30dp"
+                                        android:text="inch"
+                                        android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+
+                                    <TextView
+                                        android:id="@+id/round_duct_friction_label"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_alignParentEnd="true"
+                                        android:layout_centerVertical="true"
+                                        android:gravity="center"
+                                        android:paddingRight="30dp"
+                                        android:text="fpm"
+                                        android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                                        android:textColor="@android:color/holo_red_light" />
+
+                                </LinearLayout>
+
+
+                            </RelativeLayout>
+
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginLeft="16dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginRight="16dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="@color/line" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="16dp"
+                        android:elevation="8dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:layout_marginBottom="16dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="start"
+                                android:gravity="center"
+                                android:paddingStart="16dp"
+                                android:paddingBottom="4dp"
+                                android:text="Rectangular Duct"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                                android:textColor="@color/colorAccent" />
+
+
+                            <TextView
+                                android:id="@+id/rect_duct_unit_label"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:layout_marginBottom="8dp"
+                                android:gravity="start"
+                                android:paddingStart="30dp"
+                                android:text="Dimension (L x W) in \t inch"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+
+                            <!--
+                            <TextView
+                                android:id="@+id/rect_duct_friction_label"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="start"
+                                android:layout_marginBottom="12dp"
+                                android:gravity="start"
+                                android:paddingStart="30dp"
+                                android:text="Velocity in fpm"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                                android:textColor="@android:color/holo_red_light" />
+                                -->
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_marginStart="24dp"
+                                android:layout_marginEnd="4dp"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+
+
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:id="@+id/rect_duct_input_length"
+                                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    app:boxCornerRadiusBottomEnd="5dp"
+                                    app:errorEnabled="true">
+
+                                    <com.google.android.material.textfield.TextInputEditText
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="start"
+                                        android:hint="Length in inches"
+                                        android:inputType="numberDecimal"
+                                        android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+
+                                </com.google.android.material.textfield.TextInputLayout>
+
+
+                                <TextView
+                                    android:id="@+id/rect_duct_breadth"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:paddingEnd="16dp"
+                                    android:text=""
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+
+
+                            </LinearLayout>
+
+                            <RelativeLayout
+                                android:id="@+id/rel_input_length"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="8dp"
+                                android:layout_marginTop="8dp"
+                                android:layout_marginRight="8dp"
+                                android:layout_marginBottom="8dp"
+                                android:visibility="gone">
+
+                                <TextView
+                                    android:id="@+id/input_duct_friction_label"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentStart="true"
+                                    android:layout_centerVertical="true"
+                                    android:gravity="start"
+                                    android:paddingLeft="30dp"
+                                    android:text="Velocity"
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                                    android:textColor="@android:color/holo_red_light" />
+
+                                <TextView
+                                    android:id="@+id/rect_friction_input"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerInParent="true"
+                                    android:layout_toStartOf="@id/input_duct_friction_unit"
+                                    android:layout_toEndOf="@id/input_duct_friction_label"
+                                    android:gravity="center"
+                                    android:text=""
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                                    android:textColor="@android:color/holo_red_light" />
+
+
+                                <TextView
+                                    android:id="@+id/input_duct_friction_unit"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentEnd="true"
+                                    android:layout_centerVertical="true"
+                                    android:gravity="center"
+                                    android:paddingRight="30dp"
+                                    android:text="fpm"
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                                    android:textColor="@android:color/holo_red_light" />
+
+                            </RelativeLayout>
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginLeft="32dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginRight="32dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="@color/line" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="16dp"
+                        android:elevation="8dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginBottom="8dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="start"
+                                android:gravity="center"
+                                android:paddingStart="16dp"
+                                android:paddingBottom="4dp"
+                                android:text="Rectangular Duct (with Aspect Ratio)"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                                android:textColor="@color/colorAccent" />
+
+
+                            <TextView
+                                android:id="@+id/rect_duct_aspect_ratio"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="start"
+                                android:layout_marginBottom="16dp"
+                                android:gravity="start"
+                                android:paddingStart="32dp"
+                                android:text="Dimension (L x W) in inch"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_marginBottom="16dp"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_marginStart="16dp"
+                                    android:layout_marginEnd="8dp"
+                                    android:layout_weight="1"
+                                    app:cardUseCompatPadding="true"
+                                    android:elevation="16dp">
+
+                                    <LinearLayout
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center"
+                                        android:gravity="center"
+                                        android:orientation="vertical"
+                                        android:paddingTop="8dp"
+                                        android:paddingBottom="8dp">
+
+                                        <RelativeLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            android:gravity="center">
+
+                                            <TextView
+                                                android:id="@+id/rect_length_1"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_alignParentStart="true"
+                                                android:layout_centerVertical="true"
+                                                android:gravity="center"
+                                                android:text=""
+                                                android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+
+                                            <TextView
+                                                android:id="@+id/multiply"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_centerInParent="true"
+                                                android:layout_toEndOf="@+id/rect_length_1"
+                                                android:gravity="center"
+                                                android:paddingLeft="4dp"
+                                                android:paddingRight="4dp"
+                                                android:text="x"
+                                                android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+
+                                            <TextView
+                                                android:id="@+id/rect_breadth_1"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_centerVertical="true"
+                                                android:layout_toEndOf="@+id/multiply"
+                                                android:gravity="center"
+                                                android:text=""
+                                                android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+
+
+                                        </RelativeLayout>
+
+                                        <TextView
+                                            android:id="@+id/rect_friction_1"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="4dp"
+                                            android:gravity="center"
+                                            android:text=""
+                                            android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                                            android:textColor="@android:color/holo_red_light" />
+
+
+                                    </LinearLayout>
+
+                                </com.google.android.material.card.MaterialCardView>
+
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_marginStart="8dp"
+                                    android:layout_marginEnd="16dp"
+                                    app:cardUseCompatPadding="true"
+                                    android:layout_weight="1"
+                                    android:elevation="16dp">
+
+
+                                    <LinearLayout
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center"
+                                        android:layout_weight="1"
+                                        android:gravity="center"
+                                        android:orientation="vertical"
+                                        android:paddingTop="8dp"
+                                        android:paddingBottom="8dp">
+
+
+                                        <RelativeLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            android:gravity="center">
+
+                                            <TextView
+                                                android:id="@+id/rect_length_2"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_alignParentStart="true"
+                                                android:layout_centerVertical="true"
+                                                android:gravity="center"
+                                                android:text=""
+                                                android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+
+                                            <TextView
+                                                android:id="@+id/multiply2"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_centerInParent="true"
+                                                android:layout_toEndOf="@+id/rect_length_2"
+                                                android:gravity="center"
+                                                android:paddingLeft="4dp"
+                                                android:paddingRight="4dp"
+                                                android:text="x"
+                                                android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+
+                                            <TextView
+                                                android:id="@+id/rect_breadth_2"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_centerVertical="true"
+                                                android:layout_toEndOf="@+id/multiply2"
+                                                android:gravity="center"
+                                                android:text=""
+                                                android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+
+
+                                        </RelativeLayout>
+
+                                        <TextView
+                                            android:id="@+id/rect_friction_2"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="4dp"
+                                            android:gravity="center"
+                                            android:text=""
+                                            android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                                            android:textColor="@android:color/holo_red_light" />
+
+                                    </LinearLayout>
+
+                                </com.google.android.material.card.MaterialCardView>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="horizontal"
+                                android:paddingBottom="16dp">
+
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    app:cardUseCompatPadding="true"
+                                    android:layout_gravity="center"
+                                    android:layout_marginStart="16dp"
+                                    android:layout_marginEnd="8dp"
+                                    android:layout_weight="1"
+                                    android:elevation="16dp">
+
+                                    <LinearLayout
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center"
+                                        android:layout_weight="1"
+                                        android:gravity="center"
+                                        android:orientation="vertical"
+                                        android:paddingTop="8dp"
+                                        android:paddingBottom="8dp">
+
+
+                                        <RelativeLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            android:gravity="center">
+
+                                            <TextView
+                                                android:id="@+id/rect_length_3"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_alignParentStart="true"
+                                                android:layout_centerVertical="true"
+                                                android:gravity="center"
+                                                android:text=""
+                                                android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+
+                                            <TextView
+                                                android:id="@+id/multiply3"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_centerInParent="true"
+                                                android:layout_toEndOf="@+id/rect_length_3"
+                                                android:gravity="center"
+                                                android:paddingLeft="4dp"
+                                                android:paddingRight="4dp"
+                                                android:text="x"
+                                                android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+
+                                            <TextView
+                                                android:id="@+id/rect_breadth_3"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_centerVertical="true"
+                                                android:layout_toEndOf="@+id/multiply3"
+                                                android:gravity="center"
+                                                android:text=""
+                                                android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+
+
+                                        </RelativeLayout>
+
+                                        <TextView
+                                            android:id="@+id/rect_friction_3"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="4dp"
+                                            android:gravity="center"
+                                            android:text=""
+                                            android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                                            android:textColor="@android:color/holo_red_light" />
+
+                                    </LinearLayout>
+
+                                </com.google.android.material.card.MaterialCardView>
+
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="match_parent"
+                                    app:cardUseCompatPadding="true"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_marginStart="8dp"
+                                    android:layout_marginEnd="16dp"
+                                    android:layout_weight="1"
+                                    android:elevation="16dp">
+
+                                    <LinearLayout
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center"
+                                        android:layout_weight="1"
+                                        android:gravity="center"
+                                        android:orientation="vertical"
+                                        android:paddingTop="8dp"
+                                        android:paddingBottom="8dp">
+
+
+                                        <RelativeLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            android:gravity="center">
+
+                                            <TextView
+                                                android:id="@+id/rect_length_4"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_alignParentStart="true"
+                                                android:layout_centerVertical="true"
+                                                android:gravity="center"
+                                                android:text=""
+                                                android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+
+                                            <TextView
+                                                android:id="@+id/multiply4"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_centerInParent="true"
+                                                android:layout_toEndOf="@+id/rect_length_4"
+                                                android:gravity="center"
+                                                android:paddingLeft="8dp"
+                                                android:paddingRight="8dp"
+                                                android:text="x"
+                                                android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+
+                                            <TextView
+                                                android:id="@+id/rect_breadth_4"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_centerVertical="true"
+                                                android:layout_toEndOf="@+id/multiply4"
+                                                android:gravity="center"
+                                                android:text=""
+                                                android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+
+                                        </RelativeLayout>
+
+                                        <TextView
+                                            android:id="@+id/rect_friction_4"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="4dp"
+                                            android:gravity="center"
+                                            android:text=""
+                                            android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                                            android:textColor="@android:color/holo_red_light" />
+
+                                    </LinearLayout>
+
+                                </com.google.android.material.card.MaterialCardView>
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            // only for free version
+           <FrameLayout
+                android:id="@+id/adContainer_single_duct_calculator"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="40dp"/>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+
+</LinearLayout>

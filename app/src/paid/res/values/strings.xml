@@ -1,0 +1,11 @@
+<resources>
+    <string name="copyright">&#169;Omnitech Developers</string>
+    <string name="webclient_id">831830058743-beocber5348j3aurcrn2np3thr9thnj5.apps.googleusercontent.com</string>
+
+    <string name="addAppId">ca-app-pub-6554277671166237~8570308012</string>
+    <string name="bannerId_sample">ca-app-pub-3940256099942544/6300978111</string>
+    <string name="bannerId_unitConverter">ca-app-pub-3940256099942544/6300978111</string>
+    <string name="rewardedVideos">ca-app-pub-3940256099942544/5224354917</string>
+    <string name="bannerId_varsity_frag">ca-app-pub-3940256099942544/6300978111</string>
+    <string name="bannerId_methods_frag">ca-app-pub-3940256099942544/6300978111</string>
+</resources>

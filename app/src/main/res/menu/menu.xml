@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menu_share"
+        android:icon="@drawable/ic_share"
+        android:title="Share"
+        app:showAsAction="always"/>
+
+    <item
+        android:id="@+id/menu_signing"
+        android:icon="@drawable/ic_logout"
+        android:title="Sign In"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/menu_premium"
+        android:icon="@drawable/ic_premium"
+        android:title="Ad-Free"
+        app:showAsAction="never"/>
+
+
+</menu>
